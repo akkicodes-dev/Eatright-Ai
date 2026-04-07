@@ -2,26 +2,420 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ═══════════════════════════════════════════
+   EatRight AI — Design System
+   Aesthetic: Luxury Organic Glassmorphism
+   ═══════════════════════════════════════════ */
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #050e09;
+    --foreground: #f0fdf4;
+    --bg-deep: #050e09;
+    --bg-primary: #0a2e1a;
+    --bg-secondary: #1a5c35;
+    --accent: #34d399;
+    --accent-glow: #10b981;
+    --accent-muted: #a7f3d0;
+    --text-primary: #f0fdf4;
+    --text-secondary: #a7f3d0;
+    --text-muted: #6b9e82;
+    --glass-bg: rgba(10, 46, 26, 0.4);
+    --glass-bg-hover: rgba(10, 46, 26, 0.55);
+    --glass-border: rgba(52, 211, 153, 0.15);
+    --glass-border-hover: rgba(52, 211, 153, 0.3);
+    --glass-blur: 20px;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #22c55e;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+
+  .light {
+    --background: #f8fdf9;
+    --foreground: #0a2e1a;
+    --bg-deep: #f0fdf4;
+    --bg-primary: #dcfce7;
+    --bg-secondary: #bbf7d0;
+    --text-primary: #071f12;
+    --text-secondary: #0a2e1a;
+    --text-muted: #4a7c5e;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-bg-hover: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(10, 46, 26, 0.12);
+    --glass-border-hover: rgba(10, 46, 26, 0.25);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(52, 211, 153, 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 211, 153, 0.5);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(52, 211, 153, 0.3) var(--bg-deep);
+  }
+
+  ::selection {
+    background: rgba(52, 211, 153, 0.3);
+    color: #f0fdf4;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* ─── Glass Card ─── */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(52, 211, 153, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .glass-card-static {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+  }
+
+  /* ─── Glass Navbar ─── */
+  .glass-nav {
+    background: rgba(5, 14, 9, 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(52, 211, 153, 0.1);
+  }
+
+  /* ─── Animated Button ─── */
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #1a5c35, #0a2e1a);
+    color: #f0fdf4;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(52, 211, 153, 0.3);
+    border-color: rgba(52, 211, 153, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(52, 211, 153, 0.4) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:active::after {
+    opacity: 1;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-secondary:hover {
+    background: var(--glass-bg);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.15);
+  }
+
+  /* ─── Chip / Tag Input ─── */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 9999px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .chip-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    line-height: 1;
+  }
+
+  .chip-remove:hover {
+    background: rgba(239, 68, 68, 0.4);
+    transform: scale(1.1);
+  }
+
+  /* ─── Glass Input ─── */
+  .glass-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(10, 46, 26, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .glass-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.1), 0 0 20px rgba(52, 211, 153, 0.1);
+  }
+
+  .glass-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* ─── Health Score Colors ─── */
+  .score-green {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+
+  .score-yellow {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
+  .score-red {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+
+  /* ─── Skeleton Loader ─── */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(52, 211, 153, 0.08);
+    border-radius: var(--radius-sm);
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(52, 211, 153, 0.08) 40%,
+      rgba(52, 211, 153, 0.15) 50%,
+      rgba(52, 211, 153, 0.08) 60%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* ─── Nutrition Ring ─── */
+  .nutrition-ring {
+    transform: rotate(-90deg);
+  }
+
+  .nutrition-ring-track {
+    fill: none;
+    stroke: rgba(52, 211, 153, 0.1);
+    stroke-width: 8;
+  }
+
+  .nutrition-ring-fill {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    animation: ringFill 1.5s ease-out forwards;
+  }
+
+  /* ─── Heatmap Cell ─── */
+  .heatmap-cell {
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+
+  .heatmap-cell:hover {
+    transform: scale(1.5);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+  }
+
+  /* ─── Section Heading ─── */
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f0fdf4, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .light .section-title {
+    background: linear-gradient(135deg, #0a2e1a, #1a5c35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── Gradient Mesh Background ─── */
+  .gradient-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(26, 92, 53, 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(10, 46, 26, 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+      var(--bg-deep);
+  }
+
+  .light .gradient-mesh {
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(187, 247, 208, 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(220, 252, 231, 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(52, 211, 153, 0.1) 0%, transparent 50%),
+      var(--bg-deep);
+  }
+
+  /* ─── Loading Spinner ─── */
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(52, 211, 153, 0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── Toast Container ─── */
+  .toast-custom {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-primary) !important;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-gradient {
+    background: linear-gradient(135deg, #f0fdf4, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-green {
+    background: linear-gradient(135deg, #0a2e1a, #1a5c35);
+  }
+
+  .bg-gradient-green-reverse {
+    background: linear-gradient(135deg, #1a5c35, #0a2e1a);
+  }
+
+  .border-glass {
+    border: 1px solid var(--glass-border);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
